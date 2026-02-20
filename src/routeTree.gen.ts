@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CharacterIdRouteImport } from './routes/character.$id'
+import { Route as ElectricalGameRouteImport } from './routes/electrical-game'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const CharacterIdRoute = CharacterIdRouteImport.update({
   path: '/character/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ElectricalGameRoute = ElectricalGameRouteImport.update({
+  id: '/electrical-game',
+  path: '/electrical-game',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/character/$id': typeof CharacterIdRoute
+  '/electrical-game': typeof ElectricalGameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/character/$id': typeof CharacterIdRoute
+  '/electrical-game': typeof ElectricalGameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/character/$id': typeof CharacterIdRoute
+  '/electrical-game': typeof ElectricalGameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/character/$id'
+  fullPaths: '/' | '/character/$id' | '/electrical-game'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/character/$id'
-  id: '__root__' | '/' | '/character/$id'
+  to: '/' | '/character/$id' | '/electrical-game'
+  id: '__root__' | '/' | '/character/$id' | '/electrical-game'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CharacterIdRoute: typeof CharacterIdRoute
+  ElectricalGameRoute: typeof ElectricalGameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CharacterIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/electrical-game': {
+      id: '/electrical-game'
+      path: '/electrical-game'
+      fullPath: '/electrical-game'
+      preLoaderRoute: typeof ElectricalGameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CharacterIdRoute: CharacterIdRoute,
+  ElectricalGameRoute: ElectricalGameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
